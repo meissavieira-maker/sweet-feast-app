@@ -36,6 +36,13 @@
       "when": 1791300848452,
       "tag": "0004_admin_read_products_and_standard_items_view",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796833943648,
+      "tag": "0005_restrict_product_images_read",
+      "breakpoints": true
     }
   ]
 }
