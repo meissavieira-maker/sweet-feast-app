@@ -20,6 +20,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -42,6 +43,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -74,6 +76,7 @@ export type Database = {
           notes: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -109,6 +112,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           base_unit: string
@@ -143,6 +147,7 @@ export type Database = {
           total_cost: number
           unit: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -199,6 +204,7 @@ export type Database = {
           supplier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -228,6 +234,7 @@ export type Database = {
           recipe_id: string
           unit: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -289,6 +296,7 @@ export type Database = {
           yield_label: string
           yield_quantity: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -335,6 +343,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -389,6 +398,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -442,6 +452,7 @@ export type Database = {
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           badge?: string | null
@@ -479,6 +490,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -506,6 +518,7 @@ export type Database = {
           purchased_total: number | null
           unit_cost: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       cost_recipe_summary: {
@@ -528,6 +541,7 @@ export type Database = {
           yield_label: string | null
           yield_quantity: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "cost_recipes_product_id_fkey"
@@ -540,7 +554,7 @@ export type Database = {
       }
     }
     Functions: {
-      claim_first_admin: { Args: never; Returns: boolean }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
