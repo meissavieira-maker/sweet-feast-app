@@ -10,8 +10,8 @@ export type BusinessHours = {
 
 export const DEFAULT_BUSINESS_HOURS: BusinessHours = {
   days: [0],
-  open: "14:00",
-  close: "18:00",
+  open: "13:30",
+  close: "17:30",
 };
 
 export const DAY_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -82,6 +82,22 @@ function nowInTz() {
   return { day: map[dayStr] ?? 0, minutes: hour * 60 + minute };
 }
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const dayName = (d: number) => DAY_LABELS_LONG[d] ?? "";
+
+/** Descreve os dias de funcionamento, ex.: "Terça a Sexta" ou "Segunda, Terça e Quarta". */
+function describeDays(days: number[]) {
+  const sorted = [...days].filter((d) => d >= 0 && d <= 6).sort((a, b) => a - b);
+  const names = sorted.map(dayName).filter(Boolean);
+  if (names.length === 0) return "";
+  if (names.length === 1) return cap(names[0] ?? "");
+  const contiguous = sorted.every((d, i) => i === 0 || d === (sorted[i - 1] ?? -1) + 1);
+  if (contiguous && names.length > 2) {
+    return `${cap(names[0] ?? "")} a ${cap(names[names.length - 1] ?? "")}`;
+  }
+  return cap(`${names.slice(0, -1).join(", ")} e ${names[names.length - 1] ?? ""}`);
+}
+
 /** Mensagem de status combinando o horário configurado e o interruptor manual. */
 export function storeStatus(hours: BusinessHours, manualOpen: boolean) {
   const { day, minutes } = nowInTz();
@@ -91,10 +107,11 @@ export function storeStatus(hours: BusinessHours, manualOpen: boolean) {
   const withinHours = openToday && minutes >= openMin && minutes < closeMin;
 
   if (!manualOpen) {
-    return {
-      open: false,
-      message: "Loja Fechada no momento • Entregas de Terça a Sexta, das 13h às 18h",
-    };
+    const days = describeDays(hours.days);
+    const schedule = days
+      ? ` • Entregas de ${days}, das ${fmtHour(hours.open)} às ${fmtHour(hours.close)}`
+      : "";
+    return { open: false, message: `Loja Fechada no momento${schedule}` };
   }
   // O controle manual do painel tem prioridade sobre a agenda configurada.
   // Assim, ao marcar a loja como aberta, o site libera pedidos imediatamente.
