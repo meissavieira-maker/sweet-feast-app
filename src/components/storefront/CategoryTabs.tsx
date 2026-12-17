@@ -10,9 +10,9 @@ export function CategoryTabs({
   onSelect: (slug: string) => void;
 }) {
   return (
-    <div className="border-b border-border/80 bg-card/95 backdrop-blur-xl">
-      <div className="mx-auto max-w-3xl px-4">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto py-2">
+    <div className="border-b border-border/80 bg-card/95 shadow-soft backdrop-blur-xl">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto py-3">
           {categories.map((c) => {
             const isActive = c.slug === active;
             return (

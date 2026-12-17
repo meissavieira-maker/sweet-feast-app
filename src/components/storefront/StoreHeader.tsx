@@ -1,16 +1,19 @@
-import { Search, Share2, X, MapPin, Sparkles } from "lucide-react";
+import { ArrowDown, MapPin, Search, Share2, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useStoreStatus } from "@/hooks/use-store-status";
 import { useHeroSettings } from "@/hooks/use-hero-settings";
 import { useBusinessHours, storeStatus, DEFAULT_BUSINESS_HOURS } from "@/hooks/use-business-hours";
+import heroImageFallback from "@/assets/meissa-hero-doces.webp.asset.json";
 
 export function StoreHeader({
   query,
   onQueryChange,
+  onViewMenu,
 }: {
   query: string;
   onQueryChange: (v: string) => void;
+  onViewMenu: () => void;
 }) {
   const { isOpen } = useStoreStatus();
   const { data: hero } = useHeroSettings();
@@ -18,6 +21,7 @@ export function StoreHeader({
   const [searching, setSearching] = useState(false);
 
   const title = hero?.hero_title ?? "Meissa Vieira Confeitaria";
+  const subtitle = hero?.hero_subtitle ?? "Confeitaria Artesanal";
   const status = storeStatus(hours ?? DEFAULT_BUSINESS_HOURS, isOpen);
 
   async function share() {
@@ -40,31 +44,44 @@ export function StoreHeader({
   }
 
   return (
-    <header className="overflow-hidden bg-brand text-brand-foreground">
-      <div className="bg-brand-deep/95 text-brand-deep-foreground">
-        <div className="mx-auto flex max-w-3xl items-center justify-center gap-2 px-4 py-2">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-gold" />
-          <p className="min-w-0 text-center text-[11px] font-medium tracking-wide sm:text-xs">
+    <header className="bg-brand-deep text-brand-deep-foreground">
+      <div className="border-b border-white/10 bg-brand-deep text-brand-deep-foreground">
+        <div className="mx-auto flex max-w-5xl items-center justify-center gap-2 px-4 py-2.5">
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
+          <p className="min-w-0 text-center text-[11px] font-medium leading-relaxed tracking-wide sm:text-xs">
             Entregamos em Cachoeira, São Félix, Muritiba e Capoeiruçu
           </p>
         </div>
       </div>
 
-      <div className="relative">
-        <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -right-2 -top-8 h-28 w-28 rounded-full border border-white/10" />
-        <div className="relative mx-auto flex max-w-3xl items-center gap-3 px-4 py-5 sm:py-6">
+      <div className="border-b border-border/70 bg-card text-card-foreground">
+        <div className="mx-auto grid min-h-16 max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6">
           {searching ? (
-            <>
-              <Search className="h-5 w-5 shrink-0 opacity-90" />
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-border bg-background px-3 py-2 focus-within:border-primary focus-within:ring-3 focus-within:ring-ring/15">
+              <Search className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => onQueryChange(e.target.value)}
-                placeholder="Buscar no cardápio..."
+                placeholder="Buscar uma delícia..."
                 aria-label="Buscar no cardápio"
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-brand-foreground/65"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-muted-foreground"
               />
+            </div>
+          ) : (
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary shadow-soft" aria-hidden="true">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-display text-base font-semibold leading-tight sm:text-lg">{title}</p>
+                <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Feito com carinho</p>
+              </div>
+            </div>
+          )}
+
+          <div className="flex shrink-0 items-center gap-1">
+            {searching ? (
               <button
                 type="button"
                 aria-label="Fechar busca"
@@ -72,57 +89,71 @@ export function StoreHeader({
                   onQueryChange("");
                   setSearching(false);
                 }}
-                className="shrink-0 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                className="rounded-full p-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
               >
                 <X className="h-5 w-5" />
               </button>
-            </>
-          ) : (
-            <>
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-gold shadow-soft sm:h-14 sm:w-14">
-                <Sparkles className="h-6 w-6 sm:h-7 sm:w-7" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold sm:text-[11px]">
-                  Feito com carinho
-                </p>
-                <h1 className="truncate font-display text-xl font-semibold leading-tight sm:text-2xl">
-                  {title}
-                </h1>
-                <p className="mt-1 text-xs text-brand-foreground/75 sm:text-sm">
-                  Confeitaria artesanal · Cachoeira, BA
-                </p>
-              </div>
+            ) : (
               <button
                 type="button"
                 aria-label="Buscar produtos"
                 onClick={() => setSearching(true)}
-                className="shrink-0 rounded-full p-2.5 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                className="rounded-full p-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
               >
                 <Search className="h-5 w-5" />
               </button>
-              <button
-                type="button"
-                aria-label="Compartilhar loja"
-                onClick={share}
-                className="shrink-0 rounded-full p-2.5 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-              >
-                <Share2 className="h-5 w-5" />
-              </button>
-            </>
-          )}
+            )}
+            <button
+              type="button"
+              aria-label="Compartilhar loja"
+              onClick={share}
+              className="rounded-full p-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
+            >
+              <Share2 className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-ink/95 text-ink-foreground">
-        <div className="mx-auto flex max-w-3xl items-center justify-center gap-2 px-4 py-3 text-center text-xs font-medium leading-relaxed sm:text-sm">
-          <span className={`relative flex h-2.5 w-2.5 shrink-0 ${status.open ? "text-emerald-400" : "text-rose-400"}`}>
-            <span className={`absolute inline-flex h-full w-full rounded-full opacity-35 ${status.open ? "bg-emerald-400" : "bg-rose-400"}`} />
-            <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${status.open ? "bg-emerald-400" : "bg-rose-400"}`} />
-          </span>
-          <span>{status.message}</span>
+      <section aria-labelledby="store-hero-title" className="relative isolate min-h-[480px] overflow-hidden sm:min-h-[520px]">
+        <img
+          src={hero?.hero_image_url || heroImageFallback.url}
+          alt="Torta de morango com creme e torta de chocolate da confeitaria"
+          width={1792}
+          height={1008}
+          fetchPriority="high"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] sm:object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-hero" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-brand-deep/15" aria-hidden="true" />
+
+        <div className="mx-auto flex min-h-[480px] max-w-5xl flex-col justify-end px-5 py-9 sm:min-h-[520px] sm:px-8 sm:py-12 lg:px-10">
+          <div className="max-w-xl animate-store-enter">
+            <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold shadow-soft backdrop-blur-md ${status.open ? "border-white/25 bg-card/95 text-emerald-800" : "border-white/20 bg-brand-deep/85 text-brand-deep-foreground"}`}>
+              <span className={`h-2 w-2 shrink-0 rounded-full ${status.open ? "bg-emerald-500" : "bg-rose-400"}`} aria-hidden="true" />
+              <span>{status.open ? "Aberto agora" : "Fechado"}</span>
+              <span className="opacity-60" aria-hidden="true">•</span>
+              <span className="font-medium">{status.message.replace(/^Loja (?:F|f)echada no momento\s*•?\s*/, "").replace(/^Loja aberta agora\s*—?\s*/, "") || "Consulte os horários"}</span>
+            </div>
+
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-gold sm:text-sm">{subtitle}</p>
+            <h1 id="store-hero-title" className="mt-3 max-w-lg text-balance font-display text-4xl font-semibold leading-[1.04] text-brand-deep-foreground sm:text-5xl lg:text-6xl">
+              {title}
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-deep-foreground/85 sm:text-base">
+              Tortas, bolos e doces feitos à mão para deixar o seu dia muito mais doce.
+            </p>
+            <button
+              type="button"
+              onClick={onViewMenu}
+              className="group mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-card px-6 py-3 text-sm font-bold text-brand-deep shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent active:translate-y-0"
+            >
+              Ver cardápio
+              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
     </header>
   );
 }

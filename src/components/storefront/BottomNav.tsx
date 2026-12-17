@@ -1,50 +1,33 @@
-import { Home, Receipt, ShoppingBag } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 import { formatBRL, useCart } from "@/lib/cart-context";
 
 export function BottomNav({ onOrders }: { onOrders: () => void }) {
   const { count, total } = useCart();
 
+  if (count === 0) return null;
+
   return (
-    <>
-      {count > 0 && (
+    <aside aria-label="Resumo do carrinho" className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-md animate-cart-bar sm:bottom-5">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-3xl border border-white/15 bg-brand-deep p-2.5 pl-4 text-brand-deep-foreground shadow-glow backdrop-blur-xl">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10" aria-hidden="true">
+            <ShoppingBag className="h-5 w-5" />
+            <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-extrabold text-gold-foreground">{count}</span>
+          </span>
+          <div className="min-w-0">
+            <p className="text-[10px] font-medium text-brand-deep-foreground/70">{count === 1 ? "1 item" : `${count} itens`}</p>
+            <p className="truncate font-display text-lg font-semibold tabular-nums">{formatBRL(total)}</p>
+          </div>
+        </div>
         <button
           type="button"
           onClick={onOrders}
-          className="fixed inset-x-3 bottom-[76px] z-40 mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-2xl border border-white/10 bg-brand px-4 py-3.5 text-sm font-semibold text-brand-foreground shadow-glow transition-transform hover:-translate-y-0.5 sm:bottom-[84px] sm:px-5"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl bg-card px-4 text-sm font-bold text-brand-deep shadow-soft transition-all hover:bg-accent active:scale-[0.98]"
         >
-          <span className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10"><ShoppingBag className="h-4 w-4" /></span>
-            <span className="text-left">
-              <span className="block">{count} {count === 1 ? "item no carrinho" : "itens no carrinho"}</span>
-              <span className="block text-[10px] font-medium text-brand-foreground/70">Toque para finalizar</span>
-            </span>
-          </span>
-          <span className="flex items-center gap-2 font-display text-lg">{formatBRL(total)} <span aria-hidden="true">→</span></span>
+          Ver carrinho
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
-      )}
-
-      <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_26px_-20px_rgba(0,0,0,0.35)] backdrop-blur-xl">
-        <div className="mx-auto grid max-w-3xl grid-cols-2 px-3">
-          <a
-            href="#top"
-            className="flex flex-col items-center gap-1 py-3 text-[11px] font-semibold text-brand transition-colors"
-          >
-            <span className="flex h-8 w-12 items-center justify-center rounded-xl bg-accent"><Home className="h-[18px] w-[18px]" /></span>
-            Início
-          </a>
-          <button
-            type="button"
-            onClick={onOrders}
-            className="relative flex flex-col items-center gap-1 py-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <span className="relative flex h-8 w-12 items-center justify-center rounded-xl">
-              <Receipt className="h-[18px] w-[18px]" />
-              {count > 0 && <span className="absolute right-2 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-cherry px-1 text-[10px] font-bold text-cherry-foreground">{count}</span>}
-            </span>
-            Carrinho e pedidos
-          </button>
-        </div>
-      </nav>
-    </>
+      </div>
+    </aside>
   );
 }

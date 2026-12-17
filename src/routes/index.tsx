@@ -175,10 +175,17 @@ function Store() {
   }
 
   return (
-    <div id="top" className="min-h-screen bg-background pb-32">
-      <div ref={stickyRef} className="sticky top-0 z-40 shadow-sm">
-        <StoreHeader query={query} onQueryChange={setQuery} />
-        <StoreInfoBar minOrder={20} onProfile={() => setProfileOpen(true)} />
+    <div id="top" className="storefront-theme min-h-screen bg-background pb-28">
+      <StoreHeader
+        query={query}
+        onQueryChange={setQuery}
+        onViewMenu={() => {
+          const firstCategory = tabs[0]?.slug ?? categories[0]?.slug;
+          if (firstCategory) scrollToCategory(firstCategory);
+        }}
+      />
+      <StoreInfoBar onProfile={() => setProfileOpen(true)} />
+      <div ref={stickyRef} className="sticky top-0 z-40">
         {tabs.length > 0 && (
           <CategoryTabs categories={tabs} active={activeCat} onSelect={scrollToCategory} />
         )}
@@ -213,7 +220,7 @@ function Store() {
               ref={(el) => {
                 sectionRefs.current[FEATURED_SLUG] = el;
               }}
-              className="mx-auto max-w-3xl scroll-mt-40 px-4 pt-7"
+              className="mx-auto max-w-5xl scroll-mt-24 px-4 pt-9 sm:px-6"
             >
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
@@ -232,7 +239,7 @@ function Store() {
             </section>
           )}
 
-          <main className="mx-auto max-w-3xl px-4">
+          <main className="mx-auto max-w-5xl px-4 sm:px-6">
             {categories.map((c) => {
               const items = filtered.filter((p) => p.category === c.slug);
               if (query && items.length === 0) return null;
@@ -243,7 +250,7 @@ function Store() {
                   ref={(el) => {
                     sectionRefs.current[c.slug] = el;
                   }}
-                  className="scroll-mt-40 pt-8"
+                  className="scroll-mt-24 pt-10"
                 >
                   <div className="mb-3 flex items-end justify-between gap-3 border-b border-border/80 pb-3">
                     <h2 className="font-display text-xl font-semibold text-foreground sm:text-2xl">
@@ -270,7 +277,7 @@ function Store() {
                       </p>
                     </div>
                   ) : (
-                    <div className="space-y-3">
+                    <div className="grid gap-4 md:grid-cols-2">
                       {items.map((p) => (
                         <ProductRow key={p.id} product={p} />
                       ))}
