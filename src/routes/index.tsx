@@ -165,6 +165,19 @@ function Store() {
         )}
       </div>
 
+      {/* Responsive branded hero banner */}
+      <section aria-label="Meissa Vieira Confeitaria" className="w-full overflow-hidden bg-[#3b0712]">
+        <picture className="block w-full">
+          <source media="(max-width: 640px)" srcSet="/images/banner-meissa-vieira-mobile.png" />
+          <img
+            src="/images/banner-meissa-vieira.png"
+            alt="Meissa Vieira Confeitaria — tortas, bolos e doces feitos à mão"
+            className="block h-auto max-h-[520px] w-full object-cover object-center sm:max-h-[560px]"
+            fetchPriority="high"
+          />
+        </picture>
+      </section>
+
       {isLoading ? (
         <div className="flex justify-center py-20 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin" />
