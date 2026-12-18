@@ -13,6 +13,7 @@ import { CartProvider } from "@/lib/cart-context";
 import type { Product } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 import { useCategories } from "@/hooks/use-categories";
+import heroAsset from "@/assets/festival-novo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -168,11 +169,11 @@ function Store() {
       {/* Responsive branded hero banner */}
       <section aria-label="Meissa Vieira Confeitaria" className="w-full overflow-hidden bg-[#3b0712]">
         <picture className="block w-full">
-          <source media="(max-width: 640px)" srcSet="/images/banner-meissa-vieira-mobile.png" />
+          <source media="(max-width: 640px)" srcSet={heroAsset.url} />
           <img
-            src="/images/banner-meissa-vieira.png"
+            src={heroAsset.url}
             alt="Meissa Vieira Confeitaria — tortas, bolos e doces feitos à mão"
-            className="block h-auto max-h-[520px] w-full object-cover object-center sm:max-h-[560px]"
+            className="block h-auto max-h-[520px] w-full object-contain object-center sm:max-h-[560px]"
             fetchPriority="high"
           />
         </picture>
