@@ -34,12 +34,12 @@ jobs:
         run: bun run build
 
       - name: Copy CNAME to dist
-        run: cp CNAME dist/
+        run: cp CNAME .output/public/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .output/public
 
       - name: Deploy to GitHub Pages
         id: deployment
