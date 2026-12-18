@@ -129,8 +129,8 @@ export function StoreHeader({
 
         <div className="mx-auto flex min-h-[480px] max-w-5xl flex-col justify-end px-5 py-9 sm:min-h-[520px] sm:px-8 sm:py-12 lg:px-10">
           <div className="max-w-xl animate-store-enter">
-            <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold shadow-soft backdrop-blur-md ${status.open ? "border-white/25 bg-card/95 text-emerald-800" : "border-white/20 bg-brand-deep/85 text-brand-deep-foreground"}`}>
-              <span className={`h-2 w-2 shrink-0 rounded-full ${status.open ? "bg-emerald-500" : "bg-rose-400"}`} aria-hidden="true" />
+            <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold shadow-soft backdrop-blur-md ${status.open ? "border-white/25 bg-card/95 text-success" : "border-white/20 bg-brand-deep/85 text-brand-deep-foreground"}`}>
+              <span className={`h-2 w-2 shrink-0 rounded-full ${status.open ? "bg-success" : "bg-destructive"}`} aria-hidden="true" />
               <span>{status.open ? "Aberto agora" : "Fechado"}</span>
               <span className="opacity-60" aria-hidden="true">•</span>
               <span className="font-medium">{status.message.replace(/^Loja (?:F|f)echada no momento\s*•?\s*/, "").replace(/^Loja aberta agora\s*—?\s*/, "") || "Consulte os horários"}</span>

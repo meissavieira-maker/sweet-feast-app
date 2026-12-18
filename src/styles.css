@@ -31,6 +31,10 @@
   --color-gold-foreground: var(--gold-foreground);
   --color-cherry: var(--cherry);
   --color-cherry-foreground: var(--cherry-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-deep: var(--brand-deep);
@@ -75,6 +79,10 @@
   --gold-foreground: oklch(0.25 0.05 43);
   --cherry: oklch(0.52 0.17 26);
   --cherry-foreground: oklch(0.99 0.01 85);
+  --success: oklch(0.48 0.13 155);
+  --success-foreground: oklch(0.99 0.01 145);
+  --whatsapp: oklch(0.68 0.19 145);
+  --whatsapp-foreground: oklch(0.22 0.045 145);
   --destructive: oklch(0.53 0.19 26);
   --destructive-foreground: oklch(0.985 0.012 85);
   --border: oklch(0.885 0.022 70);

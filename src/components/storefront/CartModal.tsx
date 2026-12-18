@@ -469,7 +469,7 @@ export function CartModal({ open, onOpenChange }: { open: boolean; onOpenChange:
 
         {showCart && items.length > 0 && (
           <div className="shrink-0 border-t border-border bg-card px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-soft sm:px-6">
-            <OrderTotals subtotal={summary.subtotal} deliveryFee={summary.deliveryFee} total={summary.total} mode={mode} compact />
+            <OrderTotals subtotal={summary.subtotal} deliveryFee={summary.deliveryFee} total={summary.total} mode={mode} deliveryPending={mode === "entrega" && !selectedCity} compact />
             <div className="mt-3 flex gap-2">
               {step > 1 && (
                 <button type="button" onClick={() => setStep((step - 1) as CheckoutStep)} disabled={submitting} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-2xl border border-border bg-card px-4 text-sm font-bold text-foreground transition hover:bg-accent disabled:opacity-50"><ArrowLeft className="h-4 w-4" /><span className="hidden min-[380px]:inline">Voltar</span></button>
@@ -514,12 +514,12 @@ function ProductThumb({ product }: { product: Product }) {
   );
 }
 
-function OrderTotals({ subtotal, deliveryFee, total, mode, compact = false }: { subtotal: number; deliveryFee: number; total: number; mode: DeliveryMode; compact?: boolean }) {
+function OrderTotals({ subtotal, deliveryFee, total, mode, deliveryPending = false, compact = false }: { subtotal: number; deliveryFee: number; total: number; mode: DeliveryMode; deliveryPending?: boolean; compact?: boolean }) {
   if (compact) {
     return (
       <dl className="grid grid-cols-3 gap-2 text-center">
         <div><dt className="text-[10px] text-muted-foreground">Subtotal</dt><dd className="mt-0.5 text-xs font-semibold tabular-nums">{formatBRL(subtotal)}</dd></div>
-        <div><dt className="text-[10px] text-muted-foreground">{mode === "entrega" ? "Entrega" : "Retirada"}</dt><dd className="mt-0.5 text-xs font-semibold tabular-nums">{deliveryFee === 0 ? "Grátis" : formatBRL(deliveryFee)}</dd></div>
+        <div><dt className="text-[10px] text-muted-foreground">{mode === "entrega" ? "Entrega" : "Retirada"}</dt><dd className="mt-0.5 text-xs font-semibold tabular-nums">{deliveryPending ? "A calcular" : deliveryFee === 0 ? "Grátis" : formatBRL(deliveryFee)}</dd></div>
         <div><dt className="text-[10px] text-muted-foreground">Total</dt><dd className="mt-0.5 font-display text-lg font-bold tabular-nums text-primary">{formatBRL(total)}</dd></div>
       </dl>
     );
@@ -527,7 +527,7 @@ function OrderTotals({ subtotal, deliveryFee, total, mode, compact = false }: { 
   return (
     <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
       <div className="flex justify-between gap-3 text-muted-foreground"><dt>Subtotal</dt><dd className="tabular-nums">{formatBRL(subtotal)}</dd></div>
-      <div className="flex justify-between gap-3 text-muted-foreground"><dt>{mode === "entrega" ? "Taxa de entrega" : "Retirada"}</dt><dd className="tabular-nums">{deliveryFee === 0 ? "Grátis" : formatBRL(deliveryFee)}</dd></div>
+      <div className="flex justify-between gap-3 text-muted-foreground"><dt>{mode === "entrega" ? "Taxa de entrega" : "Retirada"}</dt><dd className="tabular-nums">{deliveryPending ? "A calcular" : deliveryFee === 0 ? "Grátis" : formatBRL(deliveryFee)}</dd></div>
       <div className="flex items-end justify-between gap-3 pt-2 font-bold text-foreground"><dt>Total</dt><dd className="font-display text-2xl tabular-nums text-primary">{formatBRL(total)}</dd></div>
     </dl>
   );

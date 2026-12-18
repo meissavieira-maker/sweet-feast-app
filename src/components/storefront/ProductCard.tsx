@@ -98,7 +98,7 @@ export function ProductRow({ product }: { product: Product }) {
                 type="button"
                 onClick={addProduct}
                 aria-label={`Adicionar ${product.name} ao carrinho`}
-                className={`inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-extrabold transition-all active:scale-[0.98] ${added ? "animate-add-pop bg-emerald-700 text-primary-foreground" : "bg-brand text-brand-foreground shadow-soft hover:brightness-110"}`}
+                className={`inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-extrabold transition-all active:scale-[0.98] ${added ? "animate-add-pop bg-success text-success-foreground" : "bg-brand text-brand-foreground shadow-soft hover:brightness-110"}`}
               >
                 <Plus className="h-4 w-4" />
                 {added ? "Adicionado!" : "Adicionar"}
