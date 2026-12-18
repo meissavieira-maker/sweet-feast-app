@@ -1,1 +1,0 @@
-Coloque os arquivos banner-meissa-vieira.png (desktop) e banner-meissa-vieira-mobile.png (mobile) nesta pasta para exibir as versões responsivas do banner na página inicial.
